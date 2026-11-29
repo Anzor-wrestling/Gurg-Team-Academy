@@ -7,15 +7,13 @@ import Team from "@/components/Team";
 import Schedule from "@/components/Schedule";
 import Contacts from "@/components/Contacts";
 import Footer from "@/components/Footer";
-import Header from "@/components/Header";
-import BottomNav from "@/components/BottomNav";
+import MobileButton from "@/components/MobileButton";
 
 const Index = () => {
   const [selectedBranch, setSelectedBranch] = useState("kenesary");
 
   return (
-    <main className="min-h-screen bg-background pb-24 md:pb-0">
-      <Header />
+    <main className="min-h-screen bg-background">
       <Hero />
       <About />
       <Gallery />
@@ -24,7 +22,7 @@ const Index = () => {
       <Schedule selectedBranch={selectedBranch} onBranchChange={setSelectedBranch} />
       <Contacts selectedBranch={selectedBranch} onBranchChange={setSelectedBranch} />
       <Footer />
-      <BottomNav />
+      <MobileButton />
     </main>
   );
 };
