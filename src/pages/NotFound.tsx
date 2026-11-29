@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const NotFound = () => (
   <main className="flex min-h-screen items-center justify-center bg-background px-6">
     <div className="text-center">
-      <p className="font-display text-7xl gradient-text-red mb-4">404</p>
+      <p className="font-display text-7xl text-primary mb-4">404</p>
       <h1 className="mb-6 text-2xl md:text-3xl">Страница не найдена</h1>
       <Link
         to="/"

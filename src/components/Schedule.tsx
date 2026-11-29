@@ -33,21 +33,6 @@ const branches = [
 export type Branch = (typeof branches)[0];
 export const getBranches = () => branches;
 
-const container = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.05,
-      delayChildren: 0.3,
-    },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
-
 interface ScheduleProps {
   selectedBranch?: string;
   onBranchChange?: (branchId: string) => void;
@@ -55,110 +40,75 @@ interface ScheduleProps {
 
 const Schedule = ({ selectedBranch, onBranchChange }: ScheduleProps) => {
   const [internalBranch, setInternalBranch] = useState(branches[0].id);
-
-  const activeBranchId = selectedBranch ?? internalBranch;
-  const setActiveBranch = onBranchChange ?? setInternalBranch;
-
-  const activeBranch = branches.find((b) => b.id === activeBranchId) ?? branches[0];
+  const activeId = selectedBranch ?? internalBranch;
+  const setActive = onBranchChange ?? setInternalBranch;
+  const active = branches.find((b) => b.id === activeId) ?? branches[0];
 
   return (
-    <section id="schedule" className="py-14 md:py-24 bg-card">
-      <div className="container mx-auto px-5 md:px-6">
-        <motion.div
-          className="text-center mb-10 md:mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="section-heading">
-            <span className="gradient-text-red">Расписание</span>
-          </h2>
-          <p className="section-subheading mx-auto">Выбери удобное время для тренировок</p>
-        </motion.div>
+    <section id="schedule" className="paper">
+      <div className="mx-auto max-w-5xl px-5 md:px-8 py-14 md:py-24">
+        <div className="flex items-end justify-between gap-4 border-b border-[hsl(var(--ink))]/20 pb-3 mb-8">
+          <h2 className="section-title">Расписание</h2>
+          <span className="section-num">04</span>
+        </div>
 
-        {/* Branch selector — glass segmented control */}
-        <motion.div
-          className="glass rounded-2xl p-1 grid grid-cols-2 gap-1 max-w-md mx-auto mb-8 md:mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          {branches.map((branch) => (
+        <div role="group" aria-label="Филиал" className="grid grid-cols-2 gap-2 mb-6 md:max-w-md">
+          {branches.map((b) => (
             <button
-              key={branch.id}
-              onClick={() => setActiveBranch(branch.id)}
-              className={`h-11 rounded-xl font-heading uppercase tracking-wider text-sm md:text-base transition-all duration-300 ${
-                activeBranchId === branch.id
-                  ? "bg-primary text-primary-foreground shadow-[0_0_20px_hsl(0_85%_50%/0.35)]"
-                  : "bg-transparent text-muted-foreground hover:text-foreground"
+              key={b.id}
+              onClick={() => setActive(b.id)}
+              aria-pressed={activeId === b.id}
+              className={`h-12 border-[1.5px] border-[hsl(var(--ink))] font-heading uppercase tracking-[0.1em] text-sm transition-colors ${
+                activeId === b.id ? "bg-[hsl(var(--ink))] text-[hsl(var(--paper))]" : "bg-transparent hover:bg-[hsl(var(--ink))]/5"
               }`}
             >
-              {branch.name}
+              {b.name}
             </button>
+          ))}
+        </div>
+
+        <p className="text-sm mb-4 text-[hsl(var(--ink))]/70">{active.address}</p>
+
+        <motion.div
+          key={active.id}
+          className="bg-white border-[1.5px] border-[hsl(var(--ink))]"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <div className="hidden md:grid grid-cols-4 gap-4 px-5 py-3 text-xs uppercase tracking-[0.2em] text-[hsl(var(--ink))]/60 border-b-2 border-dashed border-[hsl(var(--ink))]/20">
+            <span>Дни</span>
+            <span>Время</span>
+            <span>Группа</span>
+            <span>Возраст</span>
+          </div>
+          {active.schedule.map((row, i) => (
+            <div
+              key={i}
+              className="px-4 md:px-5 py-4 flex items-center justify-between gap-4 md:grid md:grid-cols-4 border-b-2 border-dashed border-[hsl(var(--ink))]/20 last:border-b-0"
+            >
+              <div className="flex flex-col md:contents">
+                <span className="font-heading font-bold text-xl md:order-2">{row.time.replace(" - ", "–")}</span>
+                <span className="text-xs md:text-base text-[hsl(var(--ink))]/60 md:text-[hsl(var(--ink))] md:order-1">{row.day}</span>
+              </div>
+              <div className="flex flex-col items-end md:items-start md:contents">
+                <span className="text-sm md:text-base font-semibold md:order-3">{row.group.replace("/", " и ")}</span>
+                <span className="text-xs md:text-base font-semibold text-primary md:order-4">{row.age}</span>
+              </div>
+            </div>
           ))}
         </motion.div>
 
-        <motion.div
-          className="max-w-4xl mx-auto"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          {/* Header */}
-          <div className="hidden md:grid grid-cols-4 gap-4 pb-4 border-b-2 border-primary mb-4">
-            <span className="font-heading uppercase tracking-wider text-primary text-sm md:text-base">День</span>
-            <span className="font-heading uppercase tracking-wider text-primary text-sm md:text-base">Время</span>
-            <span className="font-heading uppercase tracking-wider text-primary text-sm md:text-base">Группа</span>
-            <span className="font-heading uppercase tracking-wider text-primary text-sm md:text-base">Возраст</span>
-          </div>
-
-          {/* Rows: cards on mobile, table on desktop */}
-          <motion.div key={activeBranchId} className="flex flex-col gap-2 md:block" variants={container} initial="hidden" animate="visible">
-            {activeBranch.schedule.map((row, index) => (
-              <motion.div
-                key={index}
-                className="glass rounded-2xl px-4 py-3 flex items-center justify-between md:rounded-none md:bg-transparent md:border-0 md:border-b md:border-border md:backdrop-blur-none md:px-0 md:py-4 md:grid md:grid-cols-4 md:gap-4 md:hover:bg-muted transition-colors"
-                variants={item}
-                transition={{ duration: 0.4 }}
-              >
-                <div className="flex flex-col md:contents">
-                  <span className="font-heading text-foreground text-lg md:text-base md:order-2 md:font-body md:text-muted-foreground">{row.time}</span>
-                  <span className="text-muted-foreground text-xs md:text-base md:order-1 md:font-heading md:text-foreground">{row.day}</span>
-                </div>
-                <div className="flex flex-col items-end md:contents">
-                  <span className="text-foreground text-sm font-medium md:text-base md:font-normal md:order-3">{row.group}</span>
-                  <span className="text-secondary text-xs md:text-base md:text-muted-foreground md:order-4">{row.age}</span>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        {/* Yandex Map */}
-        <div className="max-w-4xl mx-auto mt-8 md:mt-10 rounded-2xl overflow-hidden border border-border">
+        <div className="mt-6 overflow-hidden border-[1.5px] border-[hsl(var(--ink))]">
           <iframe
-            key={activeBranchId}
-            src={activeBranch.mapUrl}
+            src={active.mapUrl}
+            title={`Карта: ${active.address}`}
             width="100%"
-            height="340"
-            frameBorder={0}
-            style={{ border: 0 }}
-            allowFullScreen
+            height="320"
+            loading="lazy"
+            style={{ border: 0, display: "block" }}
           />
         </div>
-
-        <motion.p
-          className="text-center text-muted-foreground mt-8"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8 }}
-        >
-          * Индивидуальные тренировки по договорённости
-        </motion.p>
       </div>
     </section>
   );

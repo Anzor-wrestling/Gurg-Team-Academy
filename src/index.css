@@ -7,7 +7,7 @@
 @layer base {
   :root {
     /* Dark theme by default - aggressive martial arts aesthetic */
-    --background: 0 0% 5%;
+    --background: 0 0% 4%;
     --foreground: 0 0% 98%;
 
     --card: 0 0% 8%;
@@ -21,7 +21,9 @@
     --primary-foreground: 0 0% 100%;
 
     /* Gold accent - achievement, prestige */
-    --secondary: 45 90% 55%;
+    --secondary: 32 95% 54%;
+    --paper: 40 20% 94%;
+    --ink: 0 0% 6%;
     --secondary-foreground: 0 0% 5%;
 
     --muted: 0 0% 15%;
@@ -37,7 +39,7 @@
     --input: 0 0% 15%;
     --ring: 0 85% 50%;
 
-    --radius: 0.25rem;
+    --radius: 0.125rem;
 
     /* Custom properties */
     --gradient-hero: linear-gradient(135deg, hsl(0 0% 0% / 0.9) 0%, hsl(0 0% 5% / 0.8) 100%);
@@ -85,103 +87,45 @@
 }
 
 @layer components {
-  .btn-hero {
-    @apply inline-flex items-center justify-center px-8 py-4 text-lg font-semibold uppercase tracking-wider transition-all duration-300;
-    background: var(--gradient-red);
-    @apply text-white;
+  /* Solid buttons — no glow, no gradients */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-3 h-14 px-6 font-heading font-semibold uppercase tracking-[0.12em] text-[15px] bg-primary text-primary-foreground transition-colors duration-200;
+  }
+  .btn-primary:hover { background: hsl(0 85% 44%); }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-3 h-14 px-6 font-heading font-semibold uppercase tracking-[0.12em] text-[15px] transition-colors duration-200;
+    background: hsl(var(--paper)); color: hsl(var(--ink));
+  }
+  .btn-light:hover { background: #ffffff; }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-3 h-14 px-6 font-heading font-semibold uppercase tracking-[0.12em] text-[15px] border border-current transition-colors duration-200;
   }
 
-  .btn-hero:hover {
-    box-shadow: var(--shadow-glow-red);
-    @apply scale-105;
+  .eyebrow {
+    @apply font-heading text-xs md:text-sm uppercase tracking-[0.25em] text-secondary;
   }
 
-  .btn-social {
-    @apply inline-flex items-center justify-center w-14 h-14 rounded-2xl transition-all duration-300 text-foreground;
-    background: hsl(0 0% 100% / 0.08);
-    border: 1px solid hsl(0 0% 100% / 0.16);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+  .section-title {
+    @apply font-heading font-bold uppercase leading-[0.95] text-[44px] sm:text-6xl md:text-7xl;
   }
 
-  .btn-social:hover {
-    @apply bg-primary text-primary-foreground;
-    box-shadow: var(--shadow-glow-red);
+  .section-head {
+    @apply flex items-end justify-between gap-4 border-b border-border pb-3 mb-8 md:mb-12;
   }
 
-  .section-heading {
-    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-wider mb-4;
+  .section-num {
+    @apply font-heading text-base md:text-lg text-primary;
   }
 
-  .section-subheading {
-    @apply text-muted-foreground text-base md:text-xl max-w-2xl;
-  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 
-  /* Glass (iOS-style) surfaces */
-  .glass {
-    background: hsl(0 0% 100% / 0.05);
-    border: 1px solid hsl(0 0% 100% / 0.1);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
-  }
-
-  .glass-strong {
-    background: hsl(0 0% 9% / 0.55);
-    border: 1px solid hsl(0 0% 100% / 0.14);
-    -webkit-backdrop-filter: blur(24px) saturate(170%);
-    backdrop-filter: blur(24px) saturate(170%);
-  }
-
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  .card-stat {
-    @apply rounded-2xl p-5 md:p-8 text-center transition-all duration-300;
-    background: hsl(0 0% 100% / 0.05);
-    border: 1px solid hsl(0 0% 100% / 0.1);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
-  }
-
-  .card-stat:hover {
-    @apply border-primary;
-    box-shadow: var(--shadow-glow-red);
-  }
-
-  .card-team {
-    @apply bg-card overflow-hidden rounded-2xl transition-all duration-500;
-  }
-
-  .card-team:hover {
-    @apply scale-105;
-    box-shadow: var(--shadow-card);
-  }
-
-  .schedule-row {
-    @apply border-b border-border py-4 transition-colors duration-300;
-  }
-
-  .schedule-row:hover {
-    @apply bg-muted;
-  }
-
-  .gradient-text-red {
-    background: var(--gradient-red);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .gradient-text-gold {
-    background: var(--gradient-gold);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  /* Light "paper" sections */
+  .paper {
+    background: hsl(var(--paper));
+    color: hsl(var(--ink));
   }
 }
 

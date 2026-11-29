@@ -1,23 +1,14 @@
-import { Instagram, Phone } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
-
 const Footer = () => {
   return (
-    <footer className="py-12 bg-card border-t border-border">
-      <div className="container mx-auto px-5 md:px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Logo */}
-          <div className="flex items-center gap-2">
-            
-            <span className="font-heading text-lg uppercase tracking-wider">
-              GURG TEAM
-            </span>
-          </div>
-          {/* Copyright */}
-          <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Все права защищены
-          </p>
-        </div>
+    <footer className="bg-background border-t border-border">
+      <div className="mx-auto max-w-7xl px-5 md:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <span className="font-display text-2xl">
+          GURG <span className="text-primary">TEAM</span>
+          <span className="block md:inline md:ml-3 font-heading text-xs tracking-[0.3em] text-muted-foreground">
+            ANZOR RADZHABOV
+          </span>
+        </span>
+        <p className="text-muted-foreground text-sm">© {new Date().getFullYear()} Gurg Team Academy · Астана</p>
       </div>
     </footer>
   );

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Phone, Instagram, Clock } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { getBranches } from "./Schedule";
 
@@ -8,153 +8,70 @@ interface ContactsProps {
   onBranchChange?: (branchId: string) => void;
 }
 
-const Contacts = ({ selectedBranch, onBranchChange }: ContactsProps) => {
+const WA = "https://wa.me/77009000498?text=Здравствуйте!%20Хочу%20записаться%20на%20пробную%20тренировку.";
+
+const Contacts = (_props: ContactsProps) => {
   const branches = getBranches();
-  const activeBranch = branches.find((b) => b.id === selectedBranch) ?? branches[0];
 
   return (
-    <section id="contacts" className="py-14 md:py-24 bg-background">
-      <div className="container mx-auto px-5 md:px-6">
-        <motion.div
-          className="text-center mb-10 md:mb-16"
+    <section id="contacts" className="paper border-t-[1.5px] border-[hsl(var(--ink))]">
+      <div className="mx-auto max-w-7xl px-5 md:px-8 py-14 md:py-24 grid lg:grid-cols-2 gap-10 lg:gap-16 items-end">
+        <motion.h2
+          className="font-heading font-bold uppercase leading-[0.92] text-[42px] sm:text-7xl lg:text-[80px] min-w-0"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-heading">
-            <span className="gradient-text-red">Контакты</span>
-          </h2>
-          <p className="section-subheading mx-auto">
-            Запишись на первую бесплатную тренировку
+          Приходи
+          <br />
+          на <span className="text-primary">пробную</span>
+          <br />
+          тренировку
+        </motion.h2>
+
+        <div className="flex flex-col gap-4 min-w-0">
+          <p className="text-base md:text-lg leading-relaxed text-[hsl(var(--ink))]/75">
+            Напишите в WhatsApp — подберём группу по возрасту и уровню. Дети с 4 лет, подростки и взрослые.
           </p>
-        </motion.div>
-
-        {/* Branch selector */}
-        <motion.div
-          className="glass rounded-2xl p-1 grid grid-cols-2 gap-1 max-w-md mx-auto mb-8 md:mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          {branches.map((branch) => (
-            <button
-              key={branch.id}
-              onClick={() => onBranchChange?.(branch.id)}
-              className={`h-11 rounded-xl font-heading uppercase tracking-wider text-sm md:text-base transition-all duration-300 ${
-                selectedBranch === branch.id
-                  ? "bg-primary text-primary-foreground shadow-[0_0_20px_hsl(0_85%_50%/0.35)]"
-                  : "bg-transparent text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {branch.name}
-            </button>
-          ))}
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-6 md:gap-12">
-          {/* Info */}
-          <motion.div
-            className="glass rounded-3xl p-5 md:p-8 space-y-6 md:space-y-8"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+          <a
+            href={WA}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary bg-[hsl(var(--ink))] hover:bg-black"
           >
-            <motion.div 
-              key={activeBranch.id + "-address"}
-              className="flex items-start gap-4"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3 }}
-            >
-              <div className="btn-social shrink-0">
-                <MapPin size={20} />
-              </div>
-              <div>
-                <h3 className="font-heading text-lg uppercase text-foreground mb-1">Адрес</h3>
-                <p className="text-muted-foreground">
-                  {activeBranch.address}
-                </p>
-              </div>
-            </motion.div>
+            <FaWhatsapp size={20} /> Написать в WhatsApp
+          </a>
+          <div className="grid grid-cols-2 gap-2">
+            <a href="tel:+77009000498" className="btn-outline px-2 text-[13px] sm:text-[15px]">
+              +7 700 900-04-98
+            </a>
+            <a href="tel:+77073843775" className="btn-outline px-2 text-[13px] sm:text-[15px]">
+              +7 707 384-37-75
+            </a>
+          </div>
 
-            <div className="flex items-start gap-4">
-              <div className="btn-social shrink-0">
-                <Clock size={20} />
+          <dl className="mt-2 border-t border-[hsl(var(--ink))]/20 text-sm md:text-base">
+            {branches.map((b) => (
+              <div key={b.id} className="flex justify-between gap-4 py-3 border-b border-[hsl(var(--ink))]/20">
+                <dt className="font-heading uppercase tracking-[0.1em]">{b.name}</dt>
+                <dd className="text-right text-[hsl(var(--ink))]/75">{b.address.replace("г. Астана, ", "")}</dd>
               </div>
-              <div>
-                <h3 className="font-heading text-lg uppercase text-foreground mb-1">Время работы</h3>
-                <p className="text-muted-foreground">
-                  Пн-Сб: 09:30 - 21:30<br />
-                </p>
-              </div>
+            ))}
+            <div className="flex justify-between gap-4 py-3 border-b border-[hsl(var(--ink))]/20">
+              <dt className="font-heading uppercase tracking-[0.1em]">Время работы</dt>
+              <dd className="text-right text-[hsl(var(--ink))]/75">Пн–Сб: 09:30–21:30</dd>
             </div>
+          </dl>
 
-            <div className="flex items-start gap-4">
-              <div className="btn-social shrink-0">
-                <Phone size={20} />
-              </div>
-              <div>
-                <h3 className="font-heading text-lg uppercase text-foreground mb-1">Телефон</h3>
-                <a href="tel:+77073843775" className="block text-muted-foreground hover:text-primary transition-colors">
-                  +7 (707) 384-37-75
-                </a>
-                <a href="tel:+77009000498" className="block text-muted-foreground hover:text-primary transition-colors">
-                  +7 (700) 900-04-98
-                </a>
-              </div>
-            </div>
-
-            {/* Social */}
-            <div className="pt-4">
-              <h3 className="font-heading text-lg uppercase text-foreground mb-4">Социальные сети</h3>
-              <div className="flex gap-4">
-                <motion.a
-  href="https://wa.me/77009000498"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="btn-social"
-  whileHover={{ scale: 1.1, y: -2 }}
-  aria-label="WhatsApp"
->
-  <FaWhatsapp size={20} />
-</motion.a>
-                <motion.a
-                  href="https://www.instagram.com/anzor_coach_kz/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-social"
-                  whileHover={{ scale: 1.1, y: -2 }}
-                  aria-label="Instagram"
-                >
-                  <Instagram size={20} />
-                </motion.a>
-                
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Map */}
-          <motion.div
-            key={activeBranch.id + "-map"}
-            className="relative h-[320px] md:h-[400px] overflow-hidden rounded-3xl"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+          <a
+            href="https://www.instagram.com/anzor_coach_kz/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-heading uppercase tracking-[0.12em] text-sm hover:text-primary transition-colors"
           >
-            <iframe
-              src={activeBranch.mapUrl}
-              className="w-full h-full border-0 grayscale contrast-125"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Карта"
-            />
-            <div className="absolute inset-0 border border-border rounded-3xl pointer-events-none" />
-          </motion.div>
+            <Instagram size={18} /> @anzor_coach_kz
+          </a>
         </div>
       </div>
     </section>

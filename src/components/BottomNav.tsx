@@ -1,61 +1,42 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Home, User, Trophy, CalendarDays, MapPin } from "lucide-react";
+import { Phone } from "lucide-react";
 
-const items = [
-  { id: "hero", label: "Главная", icon: Home },
-  { id: "about", label: "Тренер", icon: User },
-  { id: "team", label: "Чемпионы", icon: Trophy },
-  { id: "schedule", label: "Расписание", icon: CalendarDays },
-  { id: "contacts", label: "Контакты", icon: MapPin },
-];
+const WA = "https://wa.me/77009000498?text=Здравствуйте!%20Хочу%20записаться%20на%20пробную%20тренировку.";
 
-/** iOS-style glass tab bar, shown only on phones. */
+/** Phone-only action bar: call + sign up. Appears after the first screen. */
 const BottomNav = () => {
-  const [active, setActive] = useState("hero");
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    items.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <motion.nav
-      aria-label="Разделы"
-      className="md:hidden fixed inset-x-3 z-50 glass-strong rounded-[26px] grid grid-cols-5 h-[68px]"
-      style={{ bottom: "calc(12px + env(safe-area-inset-bottom))" }}
-      initial={{ opacity: 0, y: 80 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.6, duration: 0.5 }}
+    <nav
+      aria-label="Быстрые действия"
+      className={`md:hidden fixed inset-x-0 bottom-0 z-50 grid grid-cols-[1fr_2fr] bg-background border-t border-border transition-transform duration-300 ${
+        visible ? "translate-y-0" : "translate-y-full"
+      }`}
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      {items.map(({ id, label, icon: Icon }) => {
-        const isActive = active === id;
-        return (
-          <a
-            key={id}
-            href={`#${id}`}
-            aria-current={isActive ? "true" : undefined}
-            className={`flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors ${
-              isActive ? "text-primary" : "text-muted-foreground"
-            }`}
-          >
-            <Icon size={22} strokeWidth={isActive ? 2.4 : 2} />
-            {label}
-          </a>
-        );
-      })}
-    </motion.nav>
+      <a
+        href="tel:+77009000498"
+        className="h-16 flex items-center justify-center gap-2 font-heading uppercase tracking-[0.12em] text-sm"
+      >
+        <Phone size={18} /> Позвонить
+      </a>
+      <a
+        href={WA}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="h-16 flex items-center justify-center bg-primary text-primary-foreground font-heading font-semibold uppercase tracking-[0.1em] text-sm"
+      >
+        Записаться на пробную →
+      </a>
+    </nav>
   );
 };
 

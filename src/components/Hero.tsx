@@ -1,113 +1,117 @@
 import { motion } from "framer-motion";
-import { Instagram, Trophy } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
-import heroBg from "@/assets/hero-bg.webp";
+import { Instagram } from "lucide-react";
+import coachCutout from "@/assets/coach-cutout.webp";
+
+const WA = "https://wa.me/77009000498?text=Здравствуйте!%20Хочу%20записаться%20на%20пробную%20тренировку.";
 
 const Hero = () => {
   return (
-    <section id="hero" className="relative min-h-[100svh] flex items-end md:items-center justify-center overflow-hidden">
-      {/* Background with slow zoom */}
-      <motion.div
-        className="absolute inset-0 z-0"
-        initial={{ scale: 1 }}
-        animate={{ scale: 1.05 }}
-        transition={{ duration: 20, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
-      >
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroBg})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background md:from-background/80 md:via-background/60" />
-      </motion.div>
+    <section id="hero" className="relative overflow-hidden">
+      {/* Poster */}
+      <div className="relative bg-primary pt-16 md:pt-20">
+        {/* Film grain */}
+        <svg aria-hidden="true" className="absolute inset-0 w-full h-full opacity-[0.16] mix-blend-multiply pointer-events-none">
+          <filter id="hero-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#hero-grain)" />
+        </svg>
 
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-5 md:px-6 pt-28 pb-28 md:py-0 text-left md:text-center">
-        {/* Champion badge */}
-        <motion.div
-          className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 mb-5 font-heading text-xs md:text-sm uppercase tracking-[0.2em] text-secondary"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-        >
-          <Trophy size={16} />
-          Чемпион мира 2026
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <h1 className="font-bold uppercase tracking-wider mb-4 leading-none">
-            <span className="font-display gradient-text-red text-[52px] sm:text-6xl md:text-7xl lg:text-8xl">GURG TEAM</span>
+        <div className="relative mx-auto max-w-7xl h-[540px] sm:h-[640px] md:h-[760px]">
+          {/* Giant wordmark behind the coach */}
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-6 md:top-4 text-center font-display text-background leading-[0.92] text-[29vw] md:text-[200px] lg:text-[240px] select-none"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            GURG
             <br />
-            <span className="font-display text-foreground inline-block mt-2 text-[27px] sm:text-4xl md:text-7xl lg:text-8xl">ANZOR RADZHABOV</span>
-          </h1>
-        </motion.div>
+            TEAM
+          </motion.div>
 
-        <motion.p
-          className="text-muted-foreground text-base md:text-2xl max-w-2xl md:mx-auto mb-1 md:mb-4 font-body"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          Mixed martial arts and grappling
-        </motion.p>
+          <motion.img
+            src={coachCutout}
+            alt="Анзор Раджабов — главный тренер Gurg Team"
+            className="absolute left-1/2 bottom-0 h-[66%] sm:h-[72%] md:h-[80%] w-auto max-w-none grayscale contrast-[1.15]"
+            style={{ x: "-50%" }}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.15 }}
+          />
 
-        <motion.p
-          className="text-foreground/80 text-base md:text-xl max-w-xl md:mx-auto mb-5 md:mb-8 font-body"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-        >
-          Подготовка детей и взрослых
-        </motion.p>
-
-        <motion.p
-          className="text-white text-sm md:text-xl font-heading uppercase tracking-widest mb-7 md:mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-        >
-          «Это не кружок, это школа характера.»
-        </motion.p>
-
-        {/* Social buttons */}
-        <motion.div
-          className="flex items-center md:justify-center gap-3 md:gap-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-        >
-          <a
-            href="https://wa.me/77009000498?text=Здравствуйте!%20Хочу%20записаться%20на%20пробную%20тренировку."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-hero flex-1 md:flex-none h-14 px-4 md:px-8 rounded-2xl font-heading text-[15px] sm:text-base"
+          {/* Champion stamp */}
+          <motion.svg
+            role="img"
+            aria-label="Чемпион мира 2026"
+            viewBox="0 0 132 132"
+            className="absolute right-3 md:right-10 top-[44%] md:top-[30%] w-28 md:w-40"
+            style={{ rotate: -12 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
           >
-            Записаться на пробную
-          </a>
-          <a
-  href="https://wa.me/77009000498"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="btn-social hidden md:inline-flex"
-  aria-label="WhatsApp"
->
-  <FaWhatsapp size={24} />
-</a>
-          <a
-            href="https://www.instagram.com/anzor_coach_kz/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-social"
-            aria-label="Instagram"
-          >
-            <Instagram size={24} />
-          </a>
-          
-        </motion.div>
+            <circle cx="66" cy="66" r="62" fill="hsl(var(--background))" />
+            <circle cx="66" cy="66" r="52" fill="none" stroke="hsl(var(--secondary))" strokeWidth="1.5" />
+            <path id="stamp-arc" d="M66 66 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" fill="none" />
+            <text fontFamily="Oswald, sans-serif" fontSize="12" letterSpacing="3" fill="hsl(var(--secondary))">
+              <textPath href="#stamp-arc">ЧЕМПИОН МИРА · WORLD CHAMPION ·</textPath>
+            </text>
+            <text x="66" y="77" textAnchor="middle" fontFamily="Oswald, sans-serif" fontWeight="700" fontSize="32" fill="#fff">
+              2026
+            </text>
+          </motion.svg>
+        </div>
 
+        {/* Name band */}
+        <div className="relative -mt-16 md:-mt-20 pb-6">
+          <div className="-mx-6 bg-background -rotate-3 md:-rotate-2 py-4 md:py-6 text-center">
+            <p className="font-heading text-[11px] md:text-sm tracking-[0.35em] text-secondary">
+              MIXED MARTIAL ARTS · GRAPPLING
+            </p>
+            <h1 className="font-display font-normal normal-case text-[34px] sm:text-5xl md:text-7xl leading-none mt-1">
+              <span className="sr-only">Gurg Team — </span>ANZOR RADZHABOV
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      {/* Intro */}
+      <div className="mx-auto max-w-7xl px-5 md:px-8 py-12 md:py-20 grid md:grid-cols-[1.2fr_1fr] gap-8 md:gap-16 items-end">
+        <motion.p
+          className="font-heading font-bold uppercase leading-[0.95] text-[52px] sm:text-7xl md:text-8xl"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          Это не кружок.
+          <br />
+          Это <span className="text-primary">школа</span>
+          <br />
+          характера.
+        </motion.p>
+
+        <div className="flex flex-col gap-5">
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+            ММА и грэпплинг в Астане для детей с 4 лет, подростков и взрослых. Два зала — на Кенесары и на Косшыгулулы.
+          </p>
+          <div className="flex gap-3">
+            <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-light flex-1 md:flex-none text-[13px] sm:text-[15px] px-4 sm:px-6">
+              Записаться на пробную тренировку <span aria-hidden="true" className="text-lg">→</span>
+            </a>
+            <a
+              href="https://www.instagram.com/anzor_coach_kz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram тренера"
+              className="w-14 h-14 shrink-0 border border-border flex items-center justify-center hover:border-foreground transition-colors"
+            >
+              <Instagram size={22} />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
