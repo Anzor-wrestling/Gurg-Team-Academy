@@ -26,11 +26,11 @@ export const projects: Project[] = [
   {
     icon: ShoppingBag,
     label: "Магазин",
-    title: "Магазин Gurg Team",
-    text: "Фирменная форма и экипировка Gurg Team.",
-    url: null,
+    title: "Gurg Shop",
+    text: "Экипировка для ММА в Астане: форма, перчатки, щитки, шлемы. Заказ через WhatsApp.",
+    url: "https://shop.gurgteam.asia/",
     cta: "Перейти в магазин",
-    domain: "",
+    domain: "shop.gurgteam.asia",
   },
 ];
 
