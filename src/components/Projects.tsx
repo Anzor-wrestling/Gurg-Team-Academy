@@ -51,7 +51,7 @@ const Projects = () => {
           <h2 className="section-heading">
             Наши <span className="gradient-text-red">сайты</span>
           </h2>
-          <p className="section-subheading mx-auto">Всё о Gurg Team — в одном месте</p>
+          <p className="section-subheading mx-auto">Всё о Gurg Team - в одном месте</p>
         </motion.div>
 
         <div className={`grid gap-4 md:gap-6 max-w-4xl mx-auto ${live.length > 1 ? "md:grid-cols-2" : ""}`}>

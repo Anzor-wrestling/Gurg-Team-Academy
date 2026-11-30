@@ -44,7 +44,7 @@ const Gallery = () => {
             <span className="gradient-text-red">Тренировки</span>
           </h2>
           <p className="section-subheading mx-auto">
-            Каждая тренировка — это шаг к новой версии себя
+            Каждая тренировка - это шаг к новой версии себя
           </p>
         </motion.div>
 

@@ -137,30 +137,28 @@ const About = () => {
           <h3 className="section-heading text-center mb-10">
             Чемпионат мира <span className="gradient-text-gold">2026</span>
           </h3>
-          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 max-w-5xl mx-auto">
             <img
               src={worldPoster}
-              alt="Анзор Раджабов — чемпион мира Arashi MMA 2026"
+              alt="Анзор Раджабов - чемпион мира Arashi MMA 2026"
               loading="lazy"
-              className="w-full bg-black object-contain border border-border"
+              className="col-span-2 md:col-span-1 w-full aspect-[3/4] bg-black object-cover border border-border"
             />
-            <div className="grid grid-cols-2 md:grid-cols-1 gap-4 md:gap-6">
-              <img
-                src={worldTeam}
-                alt="Тренер и ученики Gurg Team на 3rd World Arashi MMA Championship 2026"
-                loading="lazy"
-                className="w-full h-56 md:h-full object-cover border border-border"
-              />
-              <img
-                src={worldMedals}
-                alt="Медали чемпионата мира Arashi MMA 2026"
-                loading="lazy"
-                className="w-full h-56 md:h-full object-cover object-[center_30%] border border-border"
-              />
-            </div>
+            <img
+              src={worldTeam}
+              alt="Тренер и ученики Gurg Team на 3rd World Arashi MMA Championship 2026"
+              loading="lazy"
+              className="w-full aspect-[3/4] object-cover object-top border border-border"
+            />
+            <img
+              src={worldMedals}
+              alt="Медали чемпионата мира Arashi MMA 2026"
+              loading="lazy"
+              className="w-full aspect-[3/4] object-cover object-top border border-border"
+            />
           </div>
           <p className="mt-4 text-center text-muted-foreground">
-            3rd World Arashi MMA Championship 2026 — тренер и ученики Gurg Team Academy с медалями чемпионата мира.
+            3rd World Arashi MMA Championship 2026 - тренер и ученики Gurg Team Academy с медалями чемпионата мира.
           </p>
         </motion.div>
       </div>
