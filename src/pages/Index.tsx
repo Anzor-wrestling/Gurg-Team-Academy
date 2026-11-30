@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Projects from "@/components/Projects";
 import Gallery from "@/components/Gallery";
 import Achievements from "@/components/Achievements";
 import Team from "@/components/Team";
@@ -15,6 +16,7 @@ const Index = () => {
   return (
     <main className="min-h-screen bg-background">
       <Hero />
+      <Projects />
       <About />
       <Gallery />
       <Achievements />
